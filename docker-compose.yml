@@ -1,0 +1,17 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: claude_memo_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: claude_memo
+      POSTGRES_PASSWORD: claude_memo_dev
+      POSTGRES_DB: claude_memo
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db-init:/docker-entrypoint-initdb.d
+
+volumes:
+  pgdata:
